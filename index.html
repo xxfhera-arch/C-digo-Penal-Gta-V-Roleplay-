@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Código Penal GTA RP - Brasil & EUA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #fff;
+        }
+
+        .warning-box strong {
+            font-size: 1.2em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .search-box {
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .filters {
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #f8f9fa;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: none;
+            background: #e0e7ff;
+            color: #4c1d95;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .category {
+            margin-bottom: 30px;
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .crime-card {
+            background: #f8f9fa;
+            border: 2px solid #e0e7ff;
+            border-left: 5px solid #667eea;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .crime-title {
+            font-size: 1.2em;
+            color: #1e3c72;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .crime-info {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .badge-artigo {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-pena {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-perpetua {
+            background: #1f2937;
+            color: #fff;
+        }
+
+        .badge-morte {
+            background: #991b1b;
+            color: #fff;
+        }
+
+        .crime-description {
+            color: #4b5563;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .gta-action {
+            background: #dbeafe;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .gta-action strong {
+            color: #1e40af;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.5em; }
+            .crime-card { padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Código Penal GTA RP</h1>
+            <p class="subtitle">Brasil & Estados Unidos | Crimes, Penas e Multas</p>
+        </header>
+
+        <div class="warning-box">
+            <strong>⚠️ AVISO IMPORTANTE</strong>
+            Este site é apenas educacional e para roleplay em GTA RP. As ações descritas são virtuais e ilegais na vida real. GTA V é ficção para maiores de 18 anos.
+        </div>
+
+        <div class="search-box">
+            <input type="text" class="search-input" id="searchInput" placeholder="🔍 Buscar crime, artigo ou descrição...">
+        </div>
+
+        <div class="filters" id="filters"></div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">58</div>
+                <div class="stat-label">Total de Crimes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">9</div>
+                <div class="stat-label">Categorias</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">18+</div>
+                <div class="stat-label">Classificação</div>
+            </div>
+        </div>
+
+        <div class="content" id="content"></div>
+
+        <footer>
+            <h3>📚 Referências Legais</h3>
+            <p style="margin-top:15px;">• Código Penal Brasileiro - Decreto-Lei nº 2.848/1940</p>
+            <p>• Código de Trânsito Brasileiro - Lei nº 9.503/1997</p>
+            <p>• Estatuto do Desarmamento - Lei nº 10.826/2003</p>
+            <p>• Lei de Drogas - Lei nº 11.343/2006</p>
+            <p>• US Code - Title 18 (Crimes and Criminal Procedure)</p>
+        </footer>
+    </div>
+
+    <script>
+        const db = {
+            "Crimes Contra a Vida 💀": [
+                ["Homicídio Simples", "Art. 121", "60 a 120 min", "Matar pessoas ou outros jogadores", "Matar alguém"],
+                ["Homicídio Qualificado", "Art. 121, §2º", "120 min ou Perpétua", "Matar com crueldade, emboscada ou explosivos", "Mediante paga, motivo torpe, traição", "perpetua"],
+                ["Lesão Corporal", "Art. 129", "10 a 20 min", "Agredir pessoas sem matar", "Ofender a integridade corporal"],
+                ["Lesão Corporal Grave", "Art. 129, §1º", "20 a 40 min", "Causar ferimentos graves", "Incapacidade por mais de 30 dias"],
+                ["Tortura", "Lei 9.455/97", "40 a 90 min", "Torturar reféns para obter informações", "Constranger com violência causando sofrimento"],
+                ["Ameaça", "Art. 147", "5 a 15 min", "Ameaçar pessoas de morte ou violência", "Ameaçar por palavra, escrito ou gesto"]
+            ],
+            "Crimes Contra o Patrimônio 💰": [
+                ["Furto", "Art. 155", "15 a 30 min", "Roubar veículos sem violência", "Subtrair coisa alheia móvel"],
+                ["Furto Qualificado", "Art. 155, §4º", "30 a 60 min", "Roubar com lockpick/arrombamento", "Furto com destruição de obstáculo"],
+                ["Roubo", "Art. 157", "45 a 90 min", "Roubar com violência", "Subtrair mediante grave ameaça"],
+                ["Roubo Qualificado", "Art. 157, §2º", "90 a 120 min", "Roubar com arma de fogo", "Com uso de arma em concurso"],
+                ["Roubo a Comércio", "Art. 157, §2º, I", "90 a 120 min", "Roubar lojas, caixas registradoras", "Roubo em estabelecimento comercial"],
+                ["Roubo de Veículo", "Art. 157, §2º-A", "60 a 90 min", "Roubar carros com violência", "Roubo de veículo automotor"],
+                ["Roubo a Banco", "Art. 157 c/c Lei 7.492", "120 min ou Perpétua", "Assalto a bancos e cofres", "Roubo em instituição financeira", "perpetua"],
+                ["Extorsão", "Art. 158", "45 a 90 min", "Forçar pessoas a entregar dinheiro", "Constranger mediante violência"],
+                ["Extorsão c/ Sequestro", "Art. 159", "90 a 120 min", "Sequestrar para exigir resgate", "Sequestro para obter vantagem"],
+                ["Dano", "Art. 163", "5 a 15 min", "Destruir propriedades e veículos", "Destruir coisa alheia"],
+                ["Receptação", "Art. 180", "20 a 40 min", "Comprar/vender veículos roubados", "Adquirir produto de crime"]
+            ],
+            "Crimes de Trânsito 🚗": [
+                ["Direção Perigosa", "Art. 309 CTB", "15 a 30 min", "Dirigir em alta velocidade", "Dirigir sem habilitação gerando perigo"],
+                ["Racha", "Art. 308 CTB", "20 a 45 min", "Participar de corridas ilegais", "Competição automobilística não autorizada"],
+                ["Homicídio Culposo Trânsito", "Art. 302 CTB", "40 a 60 min", "Atropelar acidentalmente", "Homicídio culposo na direção"],
+                ["Lesão Culposa Trânsito", "Art. 303 CTB", "15 a 30 min", "Causar acidente com feridos", "Lesão corporal culposa no trânsito"],
+                ["Fuga do Local", "Art. 305 CTB", "15 a 25 min", "Fugir após acidente", "Afastar-se para fugir à responsabilidade"],
+                ["Embriaguez ao Volante", "Art. 306 CTB", "20 a 45 min", "Dirigir sob efeito de álcool/drogas", "Conduzir com capacidade alterada"]
+            ],
+            "Infrações de Trânsito 🚦": [
+                ["Excesso até 20%", "Art. 218, I", "Multa R$ 130", "Exceder velocidade até 20%", "Infração média - 4 pontos"],
+                ["Excesso 20-50%", "Art. 218, II", "Multa R$ 195", "Exceder velocidade 20-50%", "Infração grave - 5 pontos"],
+                ["Excesso +50%", "Art. 218, III", "Multa R$ 880", "Exceder velocidade +50%", "Infração gravíssima - 7 pontos"],
+                ["Sinal Vermelho", "Art. 208", "Multa R$ 293", "Passar sinal vermelho", "Infração gravíssima - 7 pontos"],
+                ["Sem CNH", "Art. 162", "Multa R$ 880", "Dirigir sem habilitação", "Infração gravíssima - apreensão"],
+                ["Estacionar Proibido", "Art. 181, XVI", "Multa R$ 130", "Estacionar em local proibido", "Infração média - 4 pontos"],
+                ["Sem Cinto", "Art. 167", "Multa R$ 195", "Não usar cinto de segurança", "Infração grave - 5 pontos"],
+                ["Celular ao Volante", "Art. 252", "Multa R$ 293", "Usar telefone dirigindo", "Infração gravíssima - 7 pontos"]
+            ],
+            "Crimes Contra Administração 👮": [
+                ["Resistência", "Art. 329", "10 a 30 min", "Resistir à prisão pela polícia", "Opor-se mediante violência"],
+                ["Desobediência", "Art. 330", "5 a 15 min", "Ignorar ordem policial", "Desobedecer ordem legal"],
+                ["Desacato", "Art. 331", "15 a 30 min", "Ofender policiais verbalmente", "Desacatar funcionário público"],
+                ["Corrupção Ativa", "Art. 333", "30 a 90 min", "Oferecer dinheiro a policiais", "Oferecer vantagem indevida"]
+            ],
+            "Armas e Explosivos 🔫": [
+                ["Porte Ilegal Arma", "Lei 10.826 Art.14", "30 a 50 min", "Portar armas de fogo", "Portar arma sem autorização"],
+                ["Disparo de Arma", "Lei 10.826 Art.15", "30 a 50 min", "Atirar em locais públicos", "Disparar em lugar habitado"],
+                ["Posse de Explosivos", "Lei 10.826 Art.16", "45 a 75 min", "Usar granadas, C4, RPG", "Artefatos explosivos sem autorização"]
+            ],
+            "Crimes Contra Honra 💬": [
+                ["Injúria", "Art. 140", "5 a 15 min", "Xingar, ofender alguém", "Ofender a dignidade"],
+                ["Injúria Racial", "Art. 140, §3º", "20 a 45 min", "Usar raça/cor para ofender", "Injúria com elementos de raça"],
+                ["Calúnia", "Art. 138", "15 a 30 min", "Acusar falsamente de crime", "Imputar falsamente fato criminoso"],
+                ["Difamação", "Art. 139", "10 a 20 min", "Espalhar boatos", "Imputar fato ofensivo à reputação"],
+                ["Racismo", "Lei 7.716/89", "30 a 60 min", "Discriminação racial", "Discriminação de raça, cor, etnia"],
+                ["Assédio Moral", "Art. 146-A", "10 a 20 min", "Humilhar, zombar repetidamente", "Ofender dignidade reiteradamente"],
+                ["Perturbação Sossego", "Dec-Lei 3.688", "5 a 10 min", "Fazer barulho excessivo", "Perturbar sossego com algazarra"]
+            ],
+            "Crimes com Drogas 💊": [
+                ["Porte para Uso", "Lei 11.343 Art.28", "5 a 10 min", "Portar drogas para uso próprio", "Adquirir, guardar para consumo"],
+                ["Uso em Público", "Lei 11.343 §4º", "10 a 20 min", "Usar drogas em locais públicos", "Consumir em local público"],
+                ["Induzir ao Uso", "Lei 11.343 §2º", "20 a 45 min", "Oferecer, induzir uso de drogas", "Induzir ao uso indevido"]
+            ],
+            "Outros Crimes ⚠️": [
+                ["Organização Criminosa", "Lei 12.850/13", "45 a 90 min", "Participar de gangues/facções", "Associar-se para cometer crimes"],
+                ["Invasão Propriedade", "Art. 150", "5 a 15 min", "Invadir casas, propriedades", "Entrar em casa alheia contra vontade"],
+                ["Sequestro", "Art. 148", "20 a 45 min", "Prender pessoas, amarrar", "Privar alguém de liberdade"],
+                ["Sequestro Qualificado", "Art. 148, §1º", "40 a 70 min", "Sequestrar com violência", "Sequestro com agravantes"],
+                ["Incêndio", "Art. 250", "45 a 75 min", "Incendiar veículos e construções", "Causar incêndio expondo a perigo"],
+                ["Explosão", "Art. 251", "45 a 75 min", "Usar explosivos em locais habitados", "Expor a perigo mediante explosão"],
+                ["Tráfico de Drogas", "Lei 11.343 Art.33", "60 a 120 min", "Tráfico, transporte e venda", "Vender ou distribuir drogas"],
+                ["Associação Tráfico", "Lei 11.343 Art.35", "45 a 90 min", "Participar de facção do tráfico", "Associar-se para o tráfico"],
+                ["Ocultação Cadáver", "Art. 211", "20 a 45 min", "Esconder corpos", "Destruir, ocultar cadáver"],
+                ["Fraude", "Art. 171", "20 a 60 min", "Golpes, falsificação, estelionato", "Obter vantagem ilícita induzindo erro"],
+                ["Falsificação Documento", "Art. 297", "30 a 75 min", "Falsificar CNH, identidades", "Falsificar documento público"],
+                ["Lavagem de Dinheiro", "Lei 9.613/98", "45 a 90 min", "Lavar dinheiro em empresas fachada", "Ocultar origem de bens criminosos"],
+                ["Evasão c/ Violência", "Art. 352", "30 a 75 min", "Fugir da prisão com força/armas", "Evadir-se usando violência"],
+                ["Terrorismo", "Lei 13.260 (18 USC)", "Perpétua ou Morte", "Atentados em massa", "Atos de terrorismo generalizado", "morte"],
+                ["Homicídio em Massa", "USA Capital Murder", "Pena de Morte", "Matar 3+ pessoas em rampage", "Assassinato múltiplo (ref. EUA)", "morte"],
+                ["Assassinato Policial", "18 USC §1114", "Morte ou Perpétua", "Matar oficiais da lei em serviço", "Homicídio de agente policial", "morte"]
+            ]
+        };
+
+        let filter = 'todos';
+        let search = '';
+
+        function render() {
+            const content = document.getElementById('content');
+            let html = '';
+            
+            for (let cat in db) {
+                let crimes = db[cat];
+                if (filter !== 'todos' && !cat.includes(filter.replace(/[💀💰🚗🚦👮🔫💬💊⚠️]/g, '').trim())) continue;
+                
+                if (search) {
+                    crimes = crimes.filter(c => 
+                        c.join(' ').toLowerCase().includes(search.toLowerCase())
+                    );
+                }
+                
+                if (crimes.length === 0) continue;
+                
+                html += `<div class="category"><div class="category-header">${cat}</div>`;
+                
+                crimes.forEach(c => {
+                    const tipo = c[5] || '';
+                    const badgeClass = tipo === 'morte' ? 'badge-morte' : tipo === 'perpetua' ? 'badge-perpetua' : 'badge-pena';
+                    
+                    html += `
+                        <div class="crime-card">
+                            <div class="crime-title">${c[0]}</div>
+                            <div class="crime-info">
+                                <span class="badge badge-artigo">${c[1]}</span>
+                                <span class="badge ${badgeClass}">${c[2]}</span>
+                            </div>
+                            <div class="crime-description"><strong>Descrição:</strong> ${c[4]}</div>
+                            <div class="gta-action"><strong>No GTA RP:</strong> ${c[3]}</div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+            }
+            
+            content.innerHTML = html || '<div style="text-align:center;padding:40px;color:#666;">Nenhum crime encontrado</div>';
+        }
+
+        function renderFilters() {
+            const cats = ['todos', ...Object.keys(db)];
+            document.getElementById('filters').innerHTML = cats.map(c => 
+                `<button class="filter-btn ${c === filter ? 'active' : ''}" onclick="setFilter('${c}')">${c === 'todos' ? '📋 Todos' : c}</button>`
+            ).join('');
+        }
+
+        function setFilter(f) {
+            filter = f;
+            renderFilters();
+            render();
+        }
+
+        document.getElementById('searchInput').oninput = (e) => {
+            search = e.target.value;
+            render();
+        };
+
+        renderFilters();
+        render();
+    </script>
+</body>
+</html>
